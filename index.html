@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLOUDXAPPSTORE - Like Play Store</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Swiper CSS for sliders -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Roboto', sans-serif; }
+        .swiper-slide { text-align: center; }
+        .app-card:hover { transform: scale(1.05); transition: 0.3s; }
+        .top-chart-item:hover { background-color: #f3f4f6; transition: 0.2s; }
+        .dark { background-color: #121212; color: #ffffff; }
+        .dark header, .dark footer { background-color: #1e1e1e; }
+        .dark .app-card, .dark .top-chart-item { background-color: #2d2d2d; color: #ffffff; }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #4285f4; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-gray-50 dark">
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-md p-4 sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <i class="fas fa-bars text-2xl cursor-pointer"></i>
+                <h1 class="text-2xl font-bold text-blue-600">CLOUDXAPPSTORE</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search apps & games"
+                    class="w-64 p-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <i class="fas fa-user-circle text-2xl cursor-pointer"></i>
+            </div>
+        </div>
+        <!-- Tabs -->
+        <div class="mt-4 flex space-x-6 overflow-x-auto">
+            <button class="tab-btn px-4 py-2 text-blue-600 border-b-2 border-blue-600 font-medium" data-tab="home">Home</button>
+            <button class="tab-btn px-4 py-2 text-gray-600 hover:text-blue-600" data-tab="games">Games</button>
+            <button class="tab-btn px-4 py-2 text-gray-600 hover:text-blue-600" data-tab="apps">Apps</button>
+            <button class="tab-btn px-4 py-2 text-gray-600 hover:text-blue-600" data-tab="movies">Movies</button>
+            <button class="tab-btn px-4 py-2 text-gray-600 hover:text-blue-600" data-tab="books">Books</button>
+        </div>
+    </header>
+
+    <!-- Hero Carousel -->
+    <section class="max-w-7xl mx-auto p-4">
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-8 rounded-lg">
+                        <h2 class="text-3xl font-bold mb-2">Featured App: Cloud Music Player</h2>
+                        <p class="text-lg mb-4">Stream unlimited music with CloudX.</p>
+                        <button class="bg-white text-blue-600 px-6 py-2 rounded-full font-medium">Install</button>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-600 text-white p-8 rounded-lg">
+                        <h2 class="text-3xl font-bold mb-2">Top Game: Cloud Game Arena</h2>
+                        <p class="text-lg mb-4">Epic adventures await!</p>
+                        <button class="bg-white text-green-600 px-6 py-2 rounded-full font-medium">Play Now</button>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="bg-gradient-to-r from-red-500 to-pink-600 text-white p-8 rounded-lg">
+                        <h2 class="text-3xl font-bold mb-2">New Release: Cloud Social Hub</h2>
+                        <p class="text-lg mb-4">Connect with friends globally.</p>
+                        <button class="bg-white text-red-600 px-6 py-2 rounded-full font-medium">Join</button>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    <!-- Top Charts -->
+    <section class="max-w-7xl mx-auto p-4">
+        <h2 class="text-2xl font-bold mb-4">Top Charts</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Top Free -->
+            <div>
+                <h3 class="text-lg font-semibold mb-2">Top Free</h3>
+                <div id="topFree" class="space-y-2">
+                    <!-- Dynamically inserted -->
+                </div>
+            </div>
+            <!-- Top Paid -->
+            <div>
+                <h3 class="text-lg font-semibold mb-2">Top Paid</h3>
+                <div id="topPaid" class="space-y-2">
+                    <!-- Dynamically inserted -->
+                </div>
+            </div>
+            <!-- Trending -->
+            <div>
+                <h3 class="text-lg font-semibold mb-2">Trending</h3>
+                <div id="trending" class="space-y-2">
+                    <!-- Dynamically inserted -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories and Apps -->
+    <main class="max-w-7xl mx-auto p-4">
+        <h2 class="text-2xl font-bold mb-4">Explore Apps</h2>
+        <div id="appGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            <!-- Apps will be dynamically inserted -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white p-4 text-center">
+        <p>&copy; 2023 CLOUDXAPPSTORE. Inspired by Play Store.</p>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Swiper
+        const swiper = new Swiper('.mySwiper', {
+            spaceBetween: 30,
+            centeredSlides: true,
+            autoplay: { delay: 2500, disableOnInteraction: false },
+            pagination: { el: '.swiper-pagination', clickable: true },
+            navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        });
+
+        // Mock app data
+        const apps = [
+            { id: 1, name: 'Cloud Music Player', developer: 'CloudX Inc.', rating: 4.8, price: 'Free', image: 'https://via.placeholder.com/150/4CAF50/FFFFFF?text=Music', category: 'Music' },
+            { id: 2, name: 'Cloud Social Hub', developer: 'CloudX Inc.', rating: 4.5, price: 'Free', image: 'https://via.placeholder.com/150/2196F3/FFFFFF?text=Social', category: 'Social' },
+            { id: 3, name: 'Cloud Game Arena', developer: 'CloudX Inc.', rating: 4.7, price: '$4.99', image: 'https://via.placeholder.com/150/FF9800/FFFFFF?text=Games', category: 'Games' },
+            { id: 4, name: 'Cloud Productivity Suite', developer: 'CloudX Inc.', rating: 4.6, price: 'Free', image: 'https://via.placeholder.com/150/9C27B0/FFFFFF?text=Productivity', category: 'Productivity' },
+            { id: 5, name: 'Cloud Photo Editor', developer: 'CloudX Inc.', rating: 4.4, price: '$2.99', image: 'https://via.placeholder.com/150/607D8B/FFFFFF?text=Tools', category: 'Tools' },
+            { id: 6, name: 'Cloud Fitness Tracker', developer: 'CloudX Inc.', rating: 4.3, price: 'Free', image: 'https://via.placeholder.com/150/4CAF50/FFFFFF?text=Fitness', category: 'Health' },
+        ];
+
+        // Top Charts Data
+        const topFree = apps.filter(app => app.price === 'Free').sort((a, b) => b.rating - a.rating).slice(0, 5);
+        const topPaid = apps.filter(app => app.price !== 'Free').sort((a, b) => b.rating - a.rating).slice(0, 5);
+        const trending = apps.sort(() => Math.random() - 0.5).slice(0, 5); // Random for demo
+
+        // Render Top Charts
+        function renderTopCharts(id, list) {
+            const container = document.getElementById(id);
+            container.innerHTML = '';
+            list.forEach((app, index) => {
+                container.innerHTML += `
+                    <div class="top-chart-item flex items-center p-2 rounded">
+                        <span class="text-lg font-bold mr-3">${index + 1}</span>
+                        <img src="${app.image}" alt="${app.name}" class="w-10 h-10 rounded mr-3">
+                        <div>
+                            <p class="font-medium">${app.name}</p>
+                            <p class="text-sm text-gray-600">${app.rating} ★</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        renderTopCharts('topFree', topFree);
+        renderTopCharts('topPaid', topPaid);
+        renderTopCharts('trending', trending);
+
+        // Render Apps Grid
+        function renderApps() {
+            const appGrid = document.getElementById('appGrid');
+            appGrid.innerHTML = '';
+            apps.forEach(app => {
+                appGrid.innerHTML += `
+                    <div class="app-card bg-white dark:bg-gray-700 rounded-lg p-4 shadow-md">
+                        <img src="${app.image}" alt="${app.name}" class="w-full h-24 object-cover rounded mb-2">
+                        <h3 class="text-sm font-medium">${app.name}</h3>
+                        <p class="text-xs text-gray-600">${app.rating} ★</p>
+                        <button class="mt-2 w-full bg-blue-500 text-white py-1 rounded text-xs">Install</button>
+                    </div>
+                `;
+            });
+        }
+
+        renderApps();
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = apps.filter(app => app.name.toLowerCase().includes(term));
+            // Re-render grid with filtered apps (simplified)
+            document.getElementById('appGrid').innerHTML = '';
+            filtered.forEach(app => {
+                document.getElementById('appGrid').innerHTML += `
+                    <div class="app-card bg-white dark:bg-gray-700 rounded-lg p-4 shadow-md">
+                        <img src="${app.image}" alt="${app.name}" class="w-full h-24 object-cover rounded mb-2">
+                        <h3 class="text-sm font-medium">${app.name}</h3>
+                        <p class="text-xs text-gray-600">${app.rating} ★</p>
+                        <button class="mt-2 w-full bg-blue-500 text-white py-1 rounded text-xs">Install</button>
+                    </div>
+                `;
+            });
+        });
+
+        // Tab switching (basic)
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600'));
+                btn.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+                // Add logic to switch content if needed
+            });
+        });
+    </script>
+</body>
+  </html>
